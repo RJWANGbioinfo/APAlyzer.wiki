@@ -1,10 +1,18 @@
 ![Image of logo](https://user-images.githubusercontent.com/51307984/73330398-a9a03880-422e-11ea-9d1b-a1312b47aa1c.png)
 # About APAlyzer
+[![](https://img.shields.io/badge/release%20version-1.4.0-green.svg)](https://www.bioconductor.org/packages/APAlyzer)
+[![](https://img.shields.io/badge/devel%20version-1.5.2-blue.svg)](https://github.com/RJWANGbioinfo/APAlyzer)
+[![](https://img.shields.io/badge/download-1672/total-blue.svg)](https://bioconductor.org/packages/stats/bioc/APAlyzer)
+[![](http://www.bioconductor.org/shields/downloads/release/APAlyzer.svg)](https://bioconductor.org/packages/stats/bioc/APAlyzer)
+[![](https://img.shields.io/badge/doi-10.1093/bioinformatics/btaa266-green.svg)](https://doi.org/10.1093/bioinformatics/btaa266)
+
+
+
 APAlyzer is a toolkit for bioinformatic analysis of alternative polyadenylation 
 (APA) events using RNA sequencing data. Our main approach is comparison of 
 sequencing reads in regions demarcated by high quality polyadenylation sites 
 (PASs) annotated in the PolyA_DB database 
-(http://exon.njms.rutgers.edu/polya_db/v3/). 
+(https://exon.apps.wistar.org/PolyA_DB/v3/). 
 The current version (v3.0) uses RNA-seq data to examine APA events in 3’ 
 untranslated regions (3’UTRs) and in introns. The coding regions are used 
 for gene expression calculation.
@@ -445,16 +453,17 @@ IPA_OUT=PASEXP_IPA(dfIPA, dfLE, flsall, Strandtype="invert", nts=1)
 ## Significantly regulated APA in 3’UTRs
 ```{r eval=FALSE}
 ############# 3utr APA #################
-sampleTable = data.frame(samplename = c('Heart_rep1',
-										'Heart_rep2',
-										'Heart_rep3',
-										'Heart_rep4',
-										'Testis_rep1',
-										'Testis_rep2',
-										'Testis_rep3',
-										'Testis_rep4'),
-						condition = c(rep("Heart",4),
-									rep("Testis",4)))
+sampleTable = data.frame(samplename = 
+c('Heart_rep1',
+'Heart_rep2',
+'Heart_rep3',
+'Heart_rep4',
+'Testis_rep1',
+'Testis_rep2',
+'Testis_rep3',
+'Testis_rep4'),
+condition = c(rep("Heart",4),
+rep("Testis",4)))
 						
 test_3UTRAPA=APAdiff(sampleTable,UTR_APA_OUT, 
                         conKET='Heart',
