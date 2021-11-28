@@ -1,8 +1,8 @@
 ![Image of logo](https://user-images.githubusercontent.com/51307984/73330398-a9a03880-422e-11ea-9d1b-a1312b47aa1c.png)
 # About APAlyzer
-[![](https://img.shields.io/badge/release%20version-1.4.0-green.svg)](https://www.bioconductor.org/packages/APAlyzer)
-[![](https://img.shields.io/badge/devel%20version-1.5.5-blue.svg)](https://github.com/RJWANGbioinfo/APAlyzer)
-[![](https://img.shields.io/badge/download-1702/total-blue.svg)](https://bioconductor.org/packages/stats/bioc/APAlyzer)
+[![](https://img.shields.io/badge/release%20version-1.8.0-green.svg)](https://www.bioconductor.org/packages/APAlyzer)
+[![](https://img.shields.io/badge/devel%20version-2.0.1-blue.svg)](https://github.com/RJWANGbioinfo/APAlyzer)
+[![](https://img.shields.io/badge/download-3519/total-blue.svg)](https://bioconductor.org/packages/stats/bioc/APAlyzer)
 [![](http://www.bioconductor.org/shields/downloads/release/APAlyzer.svg)](https://bioconductor.org/packages/stats/bioc/APAlyzer)
 [![](https://img.shields.io/badge/doi-10.1093/bioinformatics/btaa266-green.svg)](https://doi.org/10.1093/bioinformatics/btaa266)
 
@@ -140,6 +140,8 @@ dfIPAraw=PASREFraw$dfIPA
 dfLEraw=PASREFraw$dfLE
 PASREF=REF4PAS(refUTRraw,dfIPAraw,dfLEraw)
 ```
+Start from APAlyzer 2.0, two annotation methods can be set through `AnnoMethod=` to annotate the PAS, 'legacy' or 'V2' (default), 
+'legacy' is the old method used within previous versions, while 'V2' is the updated and improved version.
 
 
 # Analysis of APA in 3’UTRs
@@ -295,13 +297,19 @@ test_3UTRmuti=APAdiff(sampleTable1,
                         conKET='NT',
                         trtKEY='KD',
                         PAS='3UTR',
-                        CUTreads=0)
+                        CUTreads=0,
+                        p_adjust_methods="fdr",
+                        MultiTest='unpaired t-test')
 head(test_3UTRmuti,2)
 table(test_3UTRmuti$APAreg)
 ```
-In the replicate design, ‘RED’ is difference of averaged relative expression 
-between two groups; ‘pvalue’ is the p-value from t-test. In this case, 
-‘UP’ is defined as ‘RED’ >0 and ‘pvalue’ <0.05; while ‘DN’ is the opposite; 
+In the replicate design, additional parameter `MultiTest` can be used to set the statistical method.
+In the current version, there are 3 methods can be set: 
+"unpaired t-test" (default), "paired t-test", "ANOVA".
+After the running of `APAdiff`, a few columns will be generated:
+‘RED’ is difference of averaged relative expression 
+between two groups; ‘pvalue’ is the p-value calculated through the method defined by `MultiTest`. 
+'APAreg' is the predicted APA regulation direction; ‘UP’ is defined as ‘RED’ >0 and ‘pvalue’ <0.05; while ‘DN’ is the opposite; 
 and ‘NC’ is the remaining genes.
 
 ## Significantly regulated APA in introns
@@ -422,7 +430,13 @@ ThreeMostPairBam (BamfilePath=Bamfile,
 					StrandType='forward-reverse')
 ``` 
 The output bamfile (A bam file named as *.3most.bam located in `Outdir`) 
-can be used as input file in `PASEXP_3UTR` and `PASEXP_IPA`.
+can be used as input file in `PASEXP_3UTR`. To use this bam file for `PASEXP_IPA`, the user need to 
+set the `SeqType` to "ThreeMostPairEnd", for example:
+
+```{r eval=FALSE}
+ThreemostBamfile="test.3most.bam"
+IPA_OUTraw=PASEXP_IPA(dfIPA, dfLE, ThreemostBamfile, Strandtype="forward", SeqType="ThreeMostPairEnd")
+```
 
 # Complete Analysis Example: APA analysis in mouse testis versus heart
 ## About this dataset
